@@ -1,62 +1,29 @@
-# 🚀 Rawad Khaled Alokla - Standalone Static Portfolio
-> Pure, High-Performance, Bilingual Single-Page Application (HTML5 / CSS3 / ES6 JS)
+# Rawad Khaled Alokla · رواد خالد العقلة
 
-[![Bilingual EN/AR](https://img.shields.io/badge/Language-Bilingual%20AR%2FEN-06b6d4?style=flat-square)](#-بين-يديك-تطبيق-برمجي-متكامل)
-[![Hosting](https://img.shields.io/badge/Deploy-GitHub%20Pages%20Ready-emerald?style=flat-square)](#-how-to-deploy-to-github-pages)
+**Front-end & SaaS Engineer** · React, TypeScript, Supabase · Arabic RTL and English LTR
 
-This directory is an optimized, self-contained, static export of my professional portfolio, crafted with care to bypass node packages, compilers, and React router blank-page issues on **GitHub Pages**. Perfect for clean, light, and immediate page loads!
+[Portfolio](https://rawadalokla7.github.io/Rawad-Portfolio/) · [Selected work and product videos](https://rawadalokla7.github.io/Rawad-Portfolio/showcase/) · [Email](mailto:rawadalo777@gmail.com)
 
-هذا المجلد يحتوي على نسخة معزولة وتلقائية بالكامل من كود الألبوم الإبداعي ومعرض أعمالي الشخصي. تم تصميمه بلغات الويب الأساسية الصافية (HTML, CSS, JS) لسهولة وسرعة الرفع المباشر لمنصة **GitHub Pages** لتجنب أية مشاكل في المسارات البرمجية أو الحاجة لعمليات تجميع برمجية معقدة.
+أطوّر واجهات تربط خطوات العمل اليومية بموقع أو لوحة تحكم. متاح للعمل عن بُعد والتعاون مع فرق المنتجات والوكالات.
 
----
+## Selected work
 
-## 📂 Folder Composition / محتويات المجلد
+| Project | What to try | Implementation |
+| --- | --- | --- |
+| [Wafra](https://rawadalokla7.github.io/Wafra/) | Switch languages, explore spending and savings goals with sample data | [React, TypeScript, Supabase](https://github.com/rawadalokla7/Wafra) |
+| [Lawz & Ward](https://lawz-ward-demo.radiantislet129.chatgpt.site/) | Build a mixed order, choose a pickup date and preview the Arabic message | [Vanilla JS, accessible dialog, local cart](showcase/lawz/) |
+| [ASRAD](https://rawadalokla7.github.io/ASRAD/) | Browse a visual identity studio and prepare a project brief | [Arabic design and responsive development](https://github.com/rawadalokla7/ASRAD) |
 
-* **`index.html`**: The unified, multi-lingual layout, configured with structured mobile-first grid components.
-* **`style.css`**: Design stylings including background mesh halos, customized typography metrics, and performance animations.
-* **`script.js`**: Dynamic engines powering instant translated DOM nodes toggle, magnetic visual avatars, and active navigation nodes intersection observer.
-* **`image/`**: Contains direct assets and the automatic downstream file script (`download.js`).
+## Product motion
 
----
+[Watch the three vertical shorts](https://rawadalokla7.github.io/Rawad-Portfolio/showcase/#films) · 12 seconds each · 1080×1920 · original sound
 
-## 🛠️ Interactive Suite Highlights / أبرز الميزات التفاعلية المدمجة
+<a href="showcase/lawz-reel.mp4"><img alt="Dessert campaign" src="showcase/lawz-reel.jpg" width="25%"></a> <a href="showcase/wafra-motion.mp4"><img alt="Wafra concept" src="showcase/wafra-motion.jpg" width="25%"></a> <a href="showcase/gym-motion.mp4"><img alt="Gym check-in" src="showcase/gym-motion.jpg" width="25%"></a>
 
-Although this edition contains no Node modules, it hosts the exact three developer suites, written entirely in vanilla ES6 Javascript Canvas:
-1. **WaveFlow 3D Sandbox**: Interactive math sinusoidal wave renderer on standard HTML Canvas with real-time controls.
-2. **Aura Glassmorphism Studio**: Real-time glass canvas visualizer with background-blur adjusters and twin ambient glow emitters, automatically outputting clean Tailwind utility class structures.
-3. **Solaris REST Inspector**: An asynchronous API payload debugger simulating endpoint routes and live console logs under variable network latency flags.
+The films are AI-assisted concept pieces using generated pastry imagery and illustrative interfaces. The ordering demo only prepares text. It never sends orders or accepts payments. Wafra is a simulated financial product.
 
----
+## Local preview
 
-## 🚀 How to Deploy to GitHub Pages / خطوات الرفع المباشرة والتشغيل
+The portfolio is a static site. Serve the repository root with a local HTTP server and navigate to `/showcase/` for the project selection. The main page loads Tailwind and Lucide from CDNs. The showcase and ordering demo have no third-party runtime dependencies.
 
-Follow these simple steps to go live under 1 minute:
-
-### 1. Download Local Assets Automatically
-Run the lightweight downloader in your terminal inside this directory to cache high-quality imagery locally:
-```bash
-node image/download.js
-```
-This fetches the customized backgroundless optimized PNG (`rawad_portrait.png`) and essential project covers.
-
-### 2. Push directly to your GitHub Repository
-Initialize a repository for this directory only and push to main:
-```bash
-git init
-git add .
-git commit -m "feat: publish high-fidelity standalone responsive developer portfolio"
-git branch -M main
-git remote add origin https://github.com/rawadalokla7/rawad-khaled-portfolio.git
-git push -u origin main --force
-```
-
-### 3. Activate Pages
-1. Go to your repository settings on GitHub.
-2. Scroll to the **Pages** menu tab on the left bar.
-3. Set the source branch to **`main`** and folder directory to **`/` (root)**.
-4. Click **Save** and refresh! Your professional live domain is up and running.
-
----
-
-*Handcrafted by Rawad Khaled Alokla with 100% devotion to code quality and semantic design structures.*
-*تم البناء والتصميم بكل شغف وجودة واحترافية بواسطة المهندس رواد خالد العقلة لتقديم واجهة مستخدم فائقة الاستجابة والكمال.*
+The contact form opens a draft in the visitor’s mail client. Visitors can copy their message if they have no mail client configured.

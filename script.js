@@ -22,7 +22,9 @@ const translations = {
     navContact: "Let's Talk",
     logoName: "RAWAD",
     heroHeading: "HI, I'M RAWAD",
-    heroDesc: "A 3D CREATOR & WEB ARCHITECT DRIVEN BY CRAFTING STRIKING AND UNFORGETTABLE PROJECTS",
+    selectedWork: "View projects and short films",
+    copyDraft: "Copy message",
+    heroDesc: "Front-end & SaaS engineer. I build bilingual dashboards, ordering flows and campaign sites with React, TypeScript and Supabase.",
     heroSub: "A web creator driven by crafting striking and pixel-perfect applications",
     heroActiveCTA: "Active Direct",
     heroEngLabel: "Bachelor of Info Eng.",
@@ -35,12 +37,12 @@ const translations = {
     servicesDesc: "structured web frameworks integrated with physical visual high-end outcomes.",
     
     // Services
-    service1_title: "3D Modeling",
-    service1_desc: "Engineering standard low-poly and subdivision high-fidelity 3D assets with optimized mesh topology for real-time interactive renderers.",
-    service2_title: "Rendering",
-    service2_desc: "Producing photorealistic still outputs and high-contrast ambient setups with custom studio lighting and complex material physical layers.",
-    service3_title: "Motion Design",
-    service3_desc: "Bringing graphics to life with weighted keyframe easing, liquid morphs, dynamic camera transitions, and looping kinetic states.",
+    service1_title: "SaaS dashboards",
+    service1_desc: "I turn operational workflows into searchable tables, status views and forms connected to your API.",
+    service2_title: "Arabic and English interfaces",
+    service2_desc: "Responsive layouts, right-to-left navigation and bilingual forms for products serving the Gulf and Levant.",
+    service3_title: "Product motion",
+    service3_desc: "Short vertical videos showing how a product works, with animated Arabic titles and original sound.",
     service4_title: "Branding",
     service4_desc: "Formulating cohesive assets including logotypes, spatial design tokens, custom vectors, and strict typographic system constraints.",
     service5_title: "Web Design",
@@ -101,31 +103,31 @@ const translations = {
     // Pricing
     pricePre: "PACKAGING OPTIONS",
     priceHeading: "Pricing",
-    priceDesc: "simple structures configured for clear targets, with production-grade velocity.",
-    bookBtn: "BOOK PACKAGE",
-    priceCard1_title: "Creative Consult",
-    priceCard1_desc: "Focused architectural review, layout system guidelines, and asset optimization strategy.",
-    priceCard2_title: "Responsive Web / App",
-    priceCard2_desc: "Full single-page react development with modern frameworks and strict performance indices.",
-    priceCard3_title: "Elite Interactive Suite",
-    priceCard3_desc: "Bespoke high-performance visual interfaces with creative kinetic code simulations.",
-    pricePopular: "MOST POPULAR",
+    priceDesc: "Indicative starting prices in USD for a defined scope. Hosting, domains and paid integrations are quoted separately.",
+    bookBtn: "Request a quote",
+    priceCard1_title: "Ordering page",
+    priceCard1_desc: "One mobile-first page, up to eight products, a cart and a WhatsApp handoff. One revision.",
+    priceCard2_title: "Bilingual React dashboard",
+    priceCard2_desc: "Three responsive views with filtering, form validation and integration with an existing API. Two revisions.",
+    priceCard3_title: "SaaS pilot",
+    priceCard3_desc: "One workflow with sign-in, two roles, data storage and up to four screens. Scope agreed before work starts.",
+    pricePopular: "FOR TEAMS",
 
     // Contact form
-    contactPre: "SECURE TRANSMISSION LAYER",
+    contactPre: "PROJECT ENQUIRIES",
     contactHeading: "Contact",
-    contactIntro: "Whether you have queries, opportunities, or a bold spatial interactive concept, let's write something gorgeous.",
+    contactIntro: "Tell me about the workflow, timeline and budget. Available for remote projects and open to relocation by agreement.",
     contactDetailsTitle: "PROFESSIONAL CHANNELS",
-    contactForgeTitle: "Forge A Connection",
-    contactFormTitle: "SECURE MAIL TRANSMITTER",
+    contactForgeTitle: "Discuss a project",
+    contactFormTitle: "Prepare an email",
     formName: "Your Name",
     formEmail: "Your Email",
     formSubject: "Subject Theme",
     formMessage: "Your Message",
-    btnSubmit: "Transmit Message",
+    btnSubmit: "Open email draft",
     btnSubmitting: "TRANSMITTING MAIL...",
-    msgSuccess: "Transmission compiled successfully.",
-    msgError: "Check values. All input fields required.",
+    msgSuccess: "Send the draft in your email app. If it did not open, copy the message and email me directly.",
+    msgError: "Enter your name, a valid email and a message.",
 
     // Footer
     footerPre: "CRAFTED PORTFOLIO",
@@ -182,7 +184,9 @@ const translations = {
     navContact: "تواصل معي",
     logoName: "رواد",
     heroHeading: "مرحباً، أنا رواد",
-    heroDesc: "مصمم ثلاثي أبعاد ومطور ومخطط ويب يسعى لبناء مشاريع مذهلة وتجارب لا تُنسى",
+    selectedWork: "شاهد المشاريع والفيديوهات",
+    copyDraft: "نسخ الرسالة",
+    heroDesc: "مهندس واجهات وتطبيقات SaaS. أطور لوحات تحكم وصفحات طلب بالعربية والإنكليزية باستخدام React وTypeScript وSupabase.",
     heroSub: "مطور برمجيات ذو رؤية بصرية متكاملة لبناء منصات فائقة الاستجابة",
     heroActiveCTA: "متاح للتوظيف",
     heroEngLabel: "بكالوريوس هندسة معلومات",
@@ -195,12 +199,12 @@ const translations = {
     servicesDesc: "مجموعة متطورة من هندسة واجهات البرمجيات وتنسيقات الأبعاد الرقمية",
     
     // Services
-    service1_title: "النمذجة ثلاثية الأبعاد",
-    service1_desc: "تصميم وهندسة مجسمات ثلاثية الأبعاد بدقة هندسية عالية لخدمة بيئات العرض والمحاكاة التفاعلية الفورية.",
-    service2_title: "الرندرة والإخراج الفني",
-    service2_desc: "إنتاج لقطات وصور واقعية وتكوينات محيطة عالية التباين مع إضاءة استوديو مخصصة وخامات فيزيائية معقدة.",
-    service3_title: "تصميم الحركة والأنيميشن",
-    service3_desc: "المساهمة في إحياء الأصول الرسومية بحركات انسيابية، تحولات لزجة، انتقالات كاميرا ديناميكية وحالات حركية متكررة.",
+    service1_title: "لوحات تحكم SaaS",
+    service1_desc: "أحوّل خطوات العمل إلى جداول قابلة للبحث ونماذج ومتابعة للحالات مرتبطة بواجهات البرمجة لديك.",
+    service2_title: "واجهات عربية وإنكليزية",
+    service2_desc: "تصميم متجاوب يراعي اتجاه القراءة والتنقّل والنماذج باللغتين، لمنتجات تخدم الخليج وبلاد الشام.",
+    service3_title: "فيديوهات المنتجات",
+    service3_desc: "فيديوهات عمودية قصيرة تشرح طريقة استخدام المنتج، بعناوين عربية متحركة وصوت أصلي.",
     service4_title: "الهوية البصرية والبراندينغ",
     service4_desc: "صياغة أصول متماسكة تشمل الشعارات، رموز التصميم الفراغي، النواقل الرسومية وعناصر طباعة النصوص الدقيقة.",
     service5_title: "تصميم واجهات الويب",
@@ -261,31 +265,31 @@ const translations = {
     // Pricing
     pricePre: "منظومة الباقات والأسعار",
     priceHeading: "الأسعار والباقات",
-    priceDesc: "باقات تسعير واضحة تضمن تقديم جودة لا تقبل المنافسة لخدمة أهداف مشاريع البرمجة والتصميم.",
-    bookBtn: "احجز الباقة البرمجية",
-    priceCard1_title: "استشارة إبداعية",
-    priceCard1_desc: "جلسة برمجية مركزة لمراجعة تصميم نظام الويب وهيكلة الأصول ثلاثية الأبعاد والنمذجة.",
-    priceCard2_title: "تطبيق لاندينغ متكامل",
-    priceCard2_desc: "تصميم وتطوير تطبيق ويب كامل سريع الاستجابة ومحمي متكامل برمجياً بأحدث التقنيات.",
-    priceCard3_title: "تجربة ويب حركية متكاملة",
-    priceCard3_desc: "أقصى مستويات التفاعل الرقمي وتطويع الأبعاد للحصول على واجهة ويب بصرية فاخرة.",
-    pricePopular: "الأكثر طلباً",
+    priceDesc: "أسعار ابتدائية تقديرية بالدولار لنطاق محدد. الاستضافة والنطاق والخدمات المدفوعة تُحسب على حدة.",
+    bookBtn: "اطلب عرض سعر",
+    priceCard1_title: "صفحة طلب",
+    priceCard1_desc: "صفحة واحدة للموبايل حتى ٨ منتجات مع سلّة وتجهيز الطلب للواتساب. جولة تعديل واحدة.",
+    priceCard2_title: "لوحة تحكّم بلغتين",
+    priceCard2_desc: "ثلاث شاشات متجاوبة مع تصفية وتحقق من المدخلات وربط بواجهة API جاهزة. جولتا تعديل.",
+    priceCard3_title: "نسخة تجريبية لتطبيق SaaS",
+    priceCard3_desc: "مسار عمل واحد مع تسجيل دخول ودورين وتخزين للبيانات وحتى أربع شاشات. نثبت النطاق قبل البدء.",
+    pricePopular: "لفرق العمل",
 
     // Contact form
-    contactPre: "قنوات الاتصال المباشر",
+    contactPre: "تواصل مباشر",
     contactHeading: "تواصل معي",
-    contactIntro: "سواء كان لديك استفسار، فرصة عمل، أو فكرة برمجية إبداعية، تواصل معي لنبني شيئاً مذهلاً.",
+    contactIntro: "أرسل فكرة المشروع والمدة والميزانية المتوقعة. متاح عن بُعد ومنفتح على السفر بعد الاتفاق.",
     contactDetailsTitle: "معلومات الهوية والاتصال",
-    contactForgeTitle: "دعونا ننسج شراكة",
-    contactFormTitle: "استمارة بريد آمنة وبطيئة الاستجابة",
+    contactForgeTitle: "ناقش مشروعك",
+    contactFormTitle: "جهّز رسالة بريد",
     formName: "الاسم الكريم",
     formEmail: "البريد الإلكتروني",
     formSubject: "عنوان الطلب",
     formMessage: "تفاصيل طلبك هنا...",
-    btnSubmit: "إرسال الطلب البريد",
+    btnSubmit: "فتح مسودة البريد",
     btnSubmitting: "جاري الترسيل والدمج...",
-    msgSuccess: "تم الإرسال والعملية اكتملت بنجاح! شكراً لك.",
-    msgError: "يرجى تعبئة كافة الحقول بشكل صحيح لكتابة الطلب.",
+    msgSuccess: "أكمل الإرسال في تطبيق بريدك. إذا لم يفتح، انسخ الرسالة وأرسلها للبريد الظاهر هنا.",
+    msgError: "اكتب الاسم وبريداً صحيحاً وتفاصيل الطلب.",
 
     // Footer
     footerPre: "حقوق التطوير والملكية مجدولة",
@@ -521,7 +525,7 @@ function initMobileMenu() {
         mobileMenuDrawer.classList.add("hidden");
         burgerBtn.innerHTML = `<i data-lucide="menu" class="w-5 h-5 text-white"></i>`;
       }
-      lucide.createIcons();
+      window.lucide?.createIcons();
     });
   }
 
@@ -531,7 +535,7 @@ function initMobileMenu() {
     if (mobileMenuDrawer) mobileMenuDrawer.classList.add("hidden");
     if (burgerBtn) {
       burgerBtn.innerHTML = `<i data-lucide="menu" class="w-5 h-5 text-white"></i>`;
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
     
     setTimeout(() => {
@@ -585,62 +589,42 @@ function initContactForm() {
   const form = document.getElementById("contact-webform");
   const successBadge = document.getElementById("form-msg-success");
   const errorBadge = document.getElementById("form-msg-error");
-  const submitBtn = document.getElementById("btn-contact-submit");
-
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      
-      const name = document.getElementById("contact-input-name").value;
-      const email = document.getElementById("contact-input-email").value;
-      const txt = document.getElementById("contact-input-text").value;
-
-      if (!name || !email || !txt) {
-        if (errorBadge) {
-          errorBadge.classList.remove("hidden");
-          setTimeout(() => errorBadge.classList.add("hidden"), 3000);
-        }
-        return;
-      }
-
-      // Simulate sending
-      if (submitBtn) {
-        const spanText = submitBtn.querySelector("span");
-        const originalText = spanText.textContent;
-        spanText.textContent = isAr ? "جاري الترسيل والدمج..." : "TRANSMITTING MAIL...";
-        submitBtn.setAttribute("disabled", "true");
-        submitBtn.classList.add("opacity-60");
-
-        setTimeout(() => {
-          submitBtn.removeAttribute("disabled");
-          submitBtn.classList.remove("opacity-60");
-          spanText.textContent = originalText;
-          
-          // Clear inputs
-          form.reset();
-
-          if (successBadge) {
-            successBadge.classList.remove("hidden");
-            setTimeout(() => successBadge.classList.add("hidden"), 5000);
-          }
-        }, 1800);
-      }
-    });
+  const read = part => document.getElementById("contact-input-" + part).value.trim();
+  function draft() {
+    const subject = read("subject").replace(/[\r\n]+/g," ") || (isAr ? "استفسار عن مشروع" : "Project enquiry");
+    const body = read("text") + "\n\n" + read("name") + "\n" + read("email");
+    return {subject, body};
   }
-
-  // Direct email clip helper
-  window.copyEmailAddress = function() {
-    navigator.clipboard.writeText(profileData.email).then(() => {
-      const copyBtn = document.getElementById("btn-copy-mail");
-      const originalHtml = copyBtn.innerHTML;
-      copyBtn.innerHTML = `<i data-lucide="check" class="text-emerald-400 w-3 h-3"></i> <span>COPIED!</span>`;
-      lucide.createIcons();
-      setTimeout(() => {
-        copyBtn.innerHTML = originalHtml;
-        lucide.createIcons();
-      }, 2000);
-    });
-  };
+  function copyText(value, button) {
+    const manual = () => window.prompt(isAr ? "انسخ النص" : "Copy this text", value);
+    if (!navigator.clipboard) return manual();
+    navigator.clipboard.writeText(value).then(() => {
+      const old = button.innerHTML;
+      button.disabled = true;
+      button.textContent = isAr ? "تم النسخ" : "Copied";
+      setTimeout(() => {button.innerHTML = old;button.disabled = false;}, 1700);
+    },manual);
+  }
+  window.copyEmailAddress = () => copyText(profileData.email, document.getElementById("btn-copy-mail"));
+  document.getElementById("copy-draft")?.addEventListener("click", e => {
+    const {subject,body}=draft();
+    copyText(subject + "\n\n" + body, e.currentTarget);
+  });
+  if (!form) return;
+  form.addEventListener("input",()=>{successBadge.hidden=true;errorBadge.hidden=true;});
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const ok = !!(read("name") && read("email") && read("text") && form.checkValidity());
+    errorBadge.classList.toggle("hidden",ok);
+    errorBadge.hidden=ok;
+    successBadge.classList.toggle("hidden",!ok);
+    successBadge.hidden=!ok;
+    if(!ok) return;
+    const {subject,body}=draft();
+    const url="mailto:"+profileData.email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    if(url.length < 1900) window.location.href=url;
+    else window.prompt(isAr?"الرسالة طويلة. انسخها وأرسلها إلى "+profileData.email:"Copy and send to "+profileData.email,subject+"\n\n"+body);
+  });
 }
 
 // Showroom live applications open management
@@ -708,7 +692,7 @@ function resetBtnUI(btn) {
     btn.innerHTML = `<i data-lucide="terminal" class="w-3.5 h-3.5"></i> <span data-translate="launchLive">Launch Live App</span>`;
   }
   applyLanguage();
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function setActiveBtnUI(btn) {
@@ -717,7 +701,7 @@ function setActiveBtnUI(btn) {
   btn.classList.add("bg-red-500", "text-white", "hover:bg-red-600");
   btn.innerHTML = `<i data-lucide="x" class="w-3.5 h-3.5"></i> <span data-translate="closeLive">Close Live App</span>`;
   applyLanguage();
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 /**
@@ -778,7 +762,7 @@ function initInteractiveShowroom() {
     playBtn.addEventListener("click", () => {
       waveState.isPlaying = !waveState.isPlaying;
       playBtn.innerHTML = waveState.isPlaying ? `<i data-lucide="pause" class="w-4 h-4"></i>` : `<i data-lucide="play" class="w-4 h-4"></i>`;
-      lucide.createIcons();
+      window.lucide?.createIcons();
     });
   }
 
@@ -1244,7 +1228,7 @@ function executeRESTRequest() {
   btn.className = "flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-mono text-xs uppercase text-white bg-zinc-800 cursor-not-allowed";
   btn.innerHTML = `<i data-lucide="wifi" class="text-emerald-400 animate-pulse w-3 h-3"></i> <span data-translate="app3_running_request">LOADING RESPONSE STRUCT...</span>`;
   applyLanguage();
-  lucide.createIcons();
+  window.lucide?.createIcons();
 
   const termLogs = document.getElementById("api-terminal-logs");
   const jsonContainer = document.getElementById("api-json-response-container");
@@ -1298,7 +1282,7 @@ function executeRESTRequest() {
       btn.className = "flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-mono text-xs uppercase text-black font-extrabold bg-white hover:bg-emerald-400 active:scale-95 duration-200";
       btn.innerHTML = origBtnText;
       applyLanguage();
-      lucide.createIcons();
+      window.lucide?.createIcons();
 
       const endTs = `[${new Date().toTimeString().split(" ")[0]}]`;
       messages.push(`<div class="text-emerald-400 font-extrabold">${endTs} [COMPLETED]: Connection securely closed after ${apiState.latency}ms latency constraints.</div>`);

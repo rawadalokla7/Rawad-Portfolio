@@ -124,9 +124,10 @@ const translations = {
     formEmail: "Your Email",
     formSubject: "Subject Theme",
     formMessage: "Your Message",
-    btnSubmit: "Open email draft",
+    btnSubmit: "Send request",
     btnSubmitting: "TRANSMITTING MAIL...",
-    msgSuccess: "Send the draft in your email app. If it did not open, copy the message and email me directly.",
+    msgSuccess: "Request received. Reference",
+    contactPrivacy: "Your contact details and brief will be saved to respond to your request. Do not include passwords or payment details.",
     msgError: "Enter your name, a valid email and a message.",
 
     // Footer
@@ -286,9 +287,10 @@ const translations = {
     formEmail: "البريد الإلكتروني",
     formSubject: "عنوان الطلب",
     formMessage: "تفاصيل طلبك هنا...",
-    btnSubmit: "فتح مسودة البريد",
+    btnSubmit: "إرسال الطلب",
     btnSubmitting: "جاري الترسيل والدمج...",
-    msgSuccess: "أكمل الإرسال في تطبيق بريدك. إذا لم يفتح، انسخ الرسالة وأرسلها للبريد الظاهر هنا.",
+    msgSuccess: "تم استلام طلبك. رقم المتابعة",
+    contactPrivacy: "تُحفظ بياناتك وموجز المشروع للرد عليك. تجنّب كلمات المرور وبيانات الدفع.",
     msgError: "اكتب الاسم وبريداً صحيحاً وتفاصيل الطلب.",
 
     // Footer
@@ -611,20 +613,57 @@ function initContactForm() {
     copyText(subject + "\n\n" + body, e.currentTarget);
   });
   if (!form) return;
-  form.addEventListener("input",()=>{successBadge.hidden=true;errorBadge.hidden=true;});
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const ok = !!(read("name") && read("email") && read("text") && form.checkValidity());
-    errorBadge.classList.toggle("hidden",ok);
-    errorBadge.hidden=ok;
-    successBadge.classList.toggle("hidden",!ok);
-    successBadge.hidden=!ok;
-    if(!ok) return;
-    const {subject,body}=draft();
-    const url="mailto:"+profileData.email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-    if(url.length < 1900) window.location.href=url;
-    else window.prompt(isAr?"الرسالة طويلة. انسخها وأرسلها إلى "+profileData.email:"Copy and send to "+profileData.email,subject+"\n\n"+body);
-  });
+
+    async function saveInquiry(payload) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 14000);
+      try {
+        const response = await fetch("https://rawad-project-brief.radiantislet129.chatgpt.site/inquiries", {
+          method: "POST", headers: {"Content-Type":"application/json"}, credentials: "omit",
+          body: JSON.stringify(payload), signal: controller.signal, referrerPolicy: "no-referrer"
+        });
+        if (response.status !== 201) throw new Error("Unconfirmed");
+        const data = await response.json();
+        if (!data.ok || !/^[a-f0-9-]{36}$/i.test(data.receipt)) throw new Error("No receipt");
+        return data.receipt.slice(0,8).toUpperCase();
+      } finally { clearTimeout(timeout); }
+    }
+
+    const button = document.getElementById("btn-contact-submit");
+    const fallback = document.getElementById("contact-fallback");
+    function clearStatus() {
+      successBadge.classList.add("hidden");
+      errorBadge.classList.add("hidden");
+      fallback.classList.add("hidden");
+    }
+    form.addEventListener("input",clearStatus);
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if(button.disabled || read("website")) return;
+      clearStatus();
+      if(!(read("name") && read("email") && read("text") && form.checkValidity())) {
+        errorBadge.classList.remove("hidden");
+        return;
+      }
+      const {subject,body} = draft();
+      const data = {source:"portfolio",name:read("name"),email:read("email"),subject,message:read("text")};
+      button.disabled=true;
+      form.setAttribute("aria-busy","true");
+      try {
+        const receipt=await saveInquiry(data);
+        if(draft().body===body && draft().subject===subject) form.reset();
+        document.getElementById("receipt").textContent=receipt;
+        successBadge.classList.remove("hidden");
+      } catch {
+        fallback.textContent = isAr ? "تعذر تأكيد الاستلام. انسخ الرسالة أو اضغط هنا لإرسالها بالبريد." : "Receipt unconfirmed. Copy your message or email it here.";
+        const link="mailto:"+profileData.email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+        fallback.href=link.length<1900?link:"mailto:"+profileData.email;
+        fallback.classList.remove("hidden");
+      } finally {
+        button.disabled=false;
+        form.removeAttribute("aria-busy");
+      }
+    });
 }
 
 // Showroom live applications open management

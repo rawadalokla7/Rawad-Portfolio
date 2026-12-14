@@ -26,4 +26,4 @@ The films are AI-assisted concept pieces using generated pastry imagery and illu
 
 The portfolio is a static site. Serve the repository root with a local HTTP server and navigate to `/showcase/` for the project selection. The main page loads Tailwind and Lucide from CDNs. The showcase and ordering demo have no third-party runtime dependencies.
 
-The contact form opens a draft in the visitor’s mail client. Visitors can copy their message if they have no mail client configured.
+The contact form requests a receipt from a separate write-only intake service. If confirmation fails, visitors can still copy the message or open an email draft. No database credentials are shipped to the browser.

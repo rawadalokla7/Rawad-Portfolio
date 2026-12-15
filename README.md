@@ -1,10 +1,20 @@
 # Rawad Khaled Alokla · رواد خالد العقلة
 
-**Front-end & SaaS Engineer** · React, TypeScript, Supabase · Arabic RTL and English LTR
+**Front-End Developer** · React, TypeScript, Supabase · Arabic RTL and English LTR
 
 [Portfolio](https://rawadalokla7.github.io/Rawad-Portfolio/) · [Selected work and product videos](https://rawadalokla7.github.io/Rawad-Portfolio/showcase/) · [Email](mailto:rawadalo777@gmail.com)
 
 أطوّر واجهات تربط خطوات العمل اليومية بموقع أو لوحة تحكم. متاح للعمل عن بُعد والتعاون مع فرق المنتجات والوكالات.
+
+## Engineering portfolio
+
+I graduated in Informatics Engineering from Ittihad Private University, Syria, in 2025. These are independent projects built during more than 18 months of self-directed practice.
+
+- **React and TypeScript** — [Wafra](https://github.com/rawadalokla7/Wafra) demonstrates bilingual state management and validation with a tested guest flow.
+- **Form reliability** — [ASRAD](https://github.com/rawadalokla7/ASRAD) handles successful and unconfirmed inquiry submissions differently.
+- **Business logic** — [Quote tests](tests/quotes.cjs) exercise Arabic numerals, repeated cities, per-city delivery charges and invalid prices.
+
+[LinkedIn](https://www.linkedin.com/in/rawad-alokla/) · [English portfolio](https://rawadalokla7.github.io/Rawad-Portfolio/?lang=en)
 
 ## From a customer request to a supplier quote
 

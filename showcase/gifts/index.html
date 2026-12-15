@@ -1,0 +1,41 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>هدايا الشركات · معاينة طلب تسعير</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ed;color:#2c2321;font:16px/1.7 Tahoma,Arial,sans-serif}main,header{width:min(92%,1050px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:21px 0;border-bottom:1px solid #cfbca8;font-size:14px}a{color:inherit}main{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;padding:42px 0}h1{font-size:clamp(28px,4vw,43px);margin:0;line-height:1.45}h2{font-size:19px;margin:20px 0 10px}p{color:#62534a;margin:7px 0 18px}form{min-width:0}.pair,.dest{display:grid;gap:12px;grid-template-columns:1fr 1fr}.dest{grid-template-columns:1.6fr 1fr auto;align-items:end}label{display:block;font-size:14px;margin-top:10px;min-width:0}input,button,select,textarea{display:block;background:#fffdf9;color:inherit;font:inherit;border-radius:9px;border:1px solid #cfbca8;padding:10px;width:100%;min-width:0}input,select{min-height:47px;margin-top:6px}button{cursor:pointer;font-size:14px;font-weight:bold}button:disabled{opacity:.5;cursor:default}button:hover{border-color:#623234}.remove{height:47px;width:43px;font-size:20px;padding:0}#add{margin-top:12px;border-style:dashed}aside{border-radius:22px;background:#381d27;color:#fff5dd;padding:clamp(20px,3vw,36px);align-self:start}aside p{color:#e4cfbb;font-size:13px}aside h2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}output{color:#ffdb95}textarea{resize:vertical;background:#4b2a36;border:1px solid #805861;font-size:15px;line-height:1.85}#copy{background:#f6d69b;color:#351721;margin:16px 0 0;border:0;padding:15px}svg{display:block;width:100%;height:145px}#status{display:block;margin-top:10px;font-size:14px}.eyebrow{font:italic 21px Georgia;color:#8d4e38}.hint{font-size:13px}*:focus-visible{outline:3px solid #bc7a3f;outline-offset:2px}@media(max-width:740px){main{grid-template-columns:1fr;gap:26px;padding-top:24px}.pair{gap:8px}.dest{gap:6px}input,select{font-size:16px}svg{height:115px}}
+</style></head><body>
+<header><strong>نموذج تفاعلي · هدايا الشركات</strong><a href="../../">أعمال رواد ↖</a></header>
+<main><form id="brief"><span class="eyebrow">Gift studio</span><h1>كم هدية لكل مدينة؟</h1><p>وزّع الكميات بين الفروع، وانسخ طلب تسعير واحداً للمورّد.</p>
+<div class="pair"><label>المناسبة<input id="event" required maxlength="60" value="تكريم الموظفين"></label><label>موعد التسليم المطلوب<input id="date" required type="date"></label></div>
+<label>نوع الهدية<select id="kind"><option>شوكولاتة مطبوعة بالشعار</option><option>علبة شوكولاتة فاخرة</option><option>صندوق هدايا متنوّع</option><option>طقم قهوة وضيافة</option></select></label>
+<div class="pair"><label>الشعار<select id="logo"><option>جاهز للإرسال</option><option>يحتاج تجهيزاً</option><option>بلا شعار</option></select></label><label>التغليف<select id="pack"><option>علبة فردية</option><option>بطاقة مع كل قطعة</option><option>حسب اقتراح المورّد</option></select></label></div>
+<h2>نقاط التسليم</h2><div id="rows"></div><button type="button" id="add">＋ أضف مدينة</button>
+<p class="hint">الأعداد المقترحة للتجربة. لا تُحفظ البيانات ولا تُرسل لأي جهة.</p></form>
+<aside><svg viewBox="0 0 340 160" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#b17c40"/><stop offset=".5" stop-color="#ffe4ae"/><stop offset="1" stop-color="#ce9347"/></linearGradient></defs>
+<ellipse cx="170" cy="135" rx="107" ry="15" fill="#2e1520"/><g stroke="#d4a978" stroke-width="1.5" stroke-linejoin="round"><path d="M74 56L169 25 266 56 171 93Z" fill="#78414c"/><path d="M74 56V110L171 146V93Z" fill="#5a303d"/><path d="M171 146L266 110V56L171 93Z" fill="#462331"/><path d="M74 69L171 106 266 69" fill="none"/><path d="M112 124V70L209 38 225 43 128 77V130ZM228 124V70L131 38 115 43 212 77V130Z" fill="url(#g)"/><path d="M171 59C104 -5 125 66 171 59C242 -5 217 67 171 59Z" stroke="url(#g)" stroke-width="6" fill="none"/></g></svg>
+<h2>موجز الطلب <output id="total"></output></h2><textarea readonly id="msg" aria-label="نص طلب التسعير" rows="10"></textarea>
+<button id="copy" type="button">نسخ الطلب لواتساب</button><span role="status" id="status"></span><p>النسخ ما بيحجز الطلب. السعر والموعد النهائي بعد تأكيد المورّد.</p></aside></main>
+<script>
+const $=id=>document.getElementById(id),rows=$('rows'),form=$('brief');
+function localDay(shift){const d=new Date();d.setDate(d.getDate()+shift);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+$('date').min=localDay(0);$('date').value=localDay(14);
+function add(city='',qty=1){
+ const row=document.createElement('div');row.className='dest';
+ row.innerHTML='<label>المدينة<input class="city" maxlength="42" required></label><label>العدد<input class="qty" required inputmode="numeric" pattern="[0-9٠-٩]{1,6}" maxlength="6"></label><button type="button" class="remove" aria-label="حذف المدينة">×</button>';
+ row.querySelector('.city').value=city;row.querySelector('.qty').value=qty;
+ row.querySelector('button').onclick=()=>{if(rows.children.length>1){row.remove();render()}};
+ rows.append(row);render();if(!city)row.querySelector('input').focus()
+}
+function render(){
+ let count=0,lines=[];$('status').textContent='';
+ for(const row of rows.children){
+ const city=row.querySelector('.city'),qty=row.querySelector('.qty'),n=Number(qty.value.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)));
+ city.setCustomValidity(city.value.trim()?'':'أدخل اسم المدينة');qty.setCustomValidity(Number.isInteger(n)&&n>0?'':'أدخل عدداً صحيحاً موجباً');
+ row.querySelector('button').disabled=rows.children.length===1;
+ if(qty.validity.valid){count+=n;lines.push(city.value.trim()+' — '+n)}
+ }
+ $('event').setCustomValidity($('event').value.trim()?'':'أدخل المناسبة');$('add').disabled=rows.children.length>=12;
+ const ok=form.checkValidity();$('total').textContent=ok?count+' هدية':'راجع التفاصيل';
+ $('msg').value=ok?['السلام عليكم، أحتاج عرض سعر لهدايا '+$('event').value.trim(),$('kind').value+' | '+$('pack').value,'الشعار — '+$('logo').value,'المجموع — '+count,...lines,'التسليم المطلوب — '+$('date').value,'هل يشمل السعر التخصيص والتوصيل لكل مدينة؟'].join('\n'):'أكمل الحقول لمعاينة الطلب';
+}
+form.oninput=render;form.onchange=render;form.onsubmit=e=>e.preventDefault();$('add').onclick=()=>add();
+$('copy').onclick=async()=>{render();if(!form.reportValidity())return;try{await navigator.clipboard.writeText($('msg').value);$('status').textContent='تم النسخ. الصق الرسالة في محادثة المورّد.'}catch{$('msg').focus();$('msg').select();$('status').textContent='تم تحديد النص. انسخه يدوياً.'}}
+add('الرياض',120);add('جدة',80);
+</script></body></html>

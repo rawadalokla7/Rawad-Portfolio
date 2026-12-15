@@ -11,7 +11,7 @@
 <aside><svg viewBox="0 0 340 160" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#b17c40"/><stop offset=".5" stop-color="#ffe4ae"/><stop offset="1" stop-color="#ce9347"/></linearGradient></defs>
 <ellipse cx="170" cy="135" rx="107" ry="15" fill="#2e1520"/><g stroke="#d4a978" stroke-width="1.5" stroke-linejoin="round"><path d="M74 56L169 25 266 56 171 93Z" fill="#78414c"/><path d="M74 56V110L171 146V93Z" fill="#5a303d"/><path d="M171 146L266 110V56L171 93Z" fill="#462331"/><path d="M74 69L171 106 266 69" fill="none"/><path d="M112 124V70L209 38 225 43 128 77V130ZM228 124V70L131 38 115 43 212 77V130Z" fill="url(#g)"/><path d="M171 59C104 -5 125 66 171 59C242 -5 217 67 171 59Z" stroke="url(#g)" stroke-width="6" fill="none"/></g></svg>
 <h2>موجز الطلب <output id="total"></output></h2><textarea readonly id="msg" aria-label="نص طلب التسعير" rows="10"></textarea>
-<button id="copy" type="button">نسخ الطلب لواتساب</button><span role="status" id="status"></span><p>النسخ ما بيحجز الطلب. السعر والموعد النهائي بعد تأكيد المورّد.</p></aside></main>
+<button id="copy" type="button">نسخ الطلب لواتساب</button><span role="status" id="status"></span><p>النسخ ما بيحجز الطلب. السعر والموعد النهائي بعد تأكيد المورّد.</p><button type="button" id="preview">جرّب تسعير الطلب كمورّد ←</button><p>بيانات تجريبية فقط. تُحفظ المعاينة مؤقتاً في نفس التبويب.</p></aside></main>
 <script>
 const $=id=>document.getElementById(id),rows=$('rows'),form=$('brief');
 function localDay(shift){const d=new Date();d.setDate(d.getDate()+shift);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -37,5 +37,16 @@ function render(){
 }
 form.oninput=render;form.onchange=render;form.onsubmit=e=>e.preventDefault();$('add').onclick=()=>add();
 $('copy').onclick=async()=>{render();if(!form.reportValidity())return;try{await navigator.clipboard.writeText($('msg').value);$('status').textContent='تم النسخ. الصق الرسالة في محادثة المورّد.'}catch{$('msg').focus();$('msg').select();$('status').textContent='تم تحديد النص. انسخه يدوياً.'}}
+$('preview').onclick=()=>{
+ render();if(!form.reportValidity())return;
+ const groups=new Map();
+ for(const row of rows.children){
+ const city=row.querySelector('.city').value.trim().replace(/\s+/g,' '),n=Number(row.querySelector('.qty').value.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)));
+ groups.set(city,(groups.get(city)||0)+n)
+ }
+ const order={name:$('event').value.trim(),date:$('date').value,product:['kind','pack','logo'].map(k=>$(k).value).join(' · '),cities:Array.from(groups)};
+ try{sessionStorage.setItem('ra-new-gift',JSON.stringify(order));location.href='../quotes/'}
+ catch{$('status').textContent='تعذّر فتح المعاينة. اسمح بالتخزين المؤقت أو انسخ الطلب.'}
+};
 add('الرياض',120);add('جدة',80);
 </script></body></html>

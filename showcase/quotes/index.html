@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتب الهدايا | عروض الأسعار</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#203d35;font:16px/1.65 Tahoma,Arial,sans-serif}main,nav{width:min(1120px,92%);margin:auto}nav,.row,header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid #ccd4c9}b[dir]{letter-spacing:3px;font: bold 15px Georgia}a{color:inherit;text-underline-offset:5px}header{padding:32px 0}h1,h2,p{margin:0}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1px}small,p,label,footer{color:#556860}section,aside{min-width:0;background:white;padding:clamp(16px,3vw,32px);border-radius:19px;border:1px solid #e0e5dc}article{display:grid;grid-template-columns:1fr 2fr;gap:18px;align-items:start}button,input,select,textarea,.cta{font:inherit;color:inherit;background:white;border:1px solid #c8d1ca;border-radius:10px;padding:9px 13px;max-width:100%}button,.cta{cursor:pointer}.cta{background:#20493f;color:white;text-decoration:none}button:hover,.cta:hover{box-shadow:0 0 0 2px #6d9887}#orders button{display:block;width:100%;margin-top:14px;text-align:right;overflow-wrap:anywhere}button[aria-pressed=true]{background:#e4f2eb;border-color:#458b71}button small{display:block}h2{overflow-wrap:anywhere}#cities{margin:18px 0}#cities div{border-bottom:1px solid #e2e6e2;padding:8px 0;overflow-wrap:anywhere}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}input,textarea{width:100%}.sum{margin:20px 0;padding:18px;border-radius:14px;background:#183c34;color:#f4f5ee}.sum strong{font-size:26px;color:#d2eea6}textarea{resize:vertical;background:#fafbf8}footer{padding:22px 0 42px}#notice{min-height:28px}#stage{background:#fff5df}summary{cursor:pointer}details{margin-top:15px}
+@media(max-width:750px){article{grid-template-columns:1fr}#orders{display:flex;overflow:auto;gap:8px;padding:3px}#orders button{min-width:180px}header{padding:18px 0}.fields{gap:8px}input{padding:7px}}
+</style>
+<nav><b dir="ltr">R A　 /　 GIFTS</b><a href="../../">أعمال رواد خالد العقلة</a></nav>
+<main><header><div><h1>عروض الأسعار</h1><p>محاكاة لفريق المبيعات · البيانات ضمن تبويبك فقط</p></div><a class="cta" href="../gifts/">＋ إعداد طلب من جهة العميل</a></header>
+<article><aside><div class="row"><b>الطلبات</b><span id="count"></span></div><div id="orders"></div><details><summary>كيف أجرّب اللوحة؟</summary><p>عدّل سعر الهدية والتوصيل، ثم غيّر حالة العرض. افتح نموذج العميل وأضف طلباً لتراه هنا.</p></details></aside>
+<section><div class="row"><small id="ref"></small><select aria-label="حالة العرض" id="stage"><option>جديد</option><option>قيد التسعير</option><option>جاهز للمراجعة</option></select></div>
+<h2 id="title"></h2><p id="product"></p><div id="cities"></div>
+<div class="fields"><label>سعر الهدية بالريال<input id="price" type="number" required min="0.01" max="100000" step=".01"></label><label>توصيل لكل مدينة بالريال<input id="shipping" type="number" required min="0" max="100000" step=".01"></label></div>
+<div class="row sum" aria-live="polite"><span>التقدير قبل الضريبة</span><strong id="total"></strong></div>
+<label>مسودة الرد<textarea rows="6" readonly id="reply"></textarea></label>
+<div class="row"><button id="copy" class="cta">نسخ الرد</button><a href="mailto:rawadalo777@gmail.com?subject=Gift%20quote%20workflow">اطلب تخصيص اللوحة لشركتك</a></div><p id="notice" role="status"></p></section></article>
+<footer>الأسعار افتراضية للتجربة. لا يُرسل أي طلب أو رد تلقائياً. استخدم بيانات تجريبية فقط. <span id="storage"></span></footer></main>
+<script>
+const el=id=>document.getElementById(id),key='ra-quotes-v1',money=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ر.س';
+let orders=[
+ {name:'تكريم الموظفين',product:'شوكولاتة بشعار الشركة',cities:[['الرياض',120],['جدة',80]],price:35,shipping:60,stage:1},
+ {name:'افتتاح الفرع',product:'طقم قهوة وضيافة',cities:[['الخبر',50]],price:95,shipping:45,stage:0},
+ {name:'ملتقى الشركاء',product:'علب شوكولاتة فاخرة',cities:[['جدة',90],['مكة',45]],price:50,shipping:50,stage:2}
+],active=0;
+function offline(){el('storage').textContent='الحفظ المؤقت غير متاح.'}
+try{
+ const saved=JSON.parse(sessionStorage.getItem(key));
+ if(Array.isArray(saved)&&saved.length&&saved.every(x=>x&&Array.isArray(x.cities)&&x.cities.every(c=>Array.isArray(c)&&typeof c[0]==='string'&&Number.isSafeInteger(c[1]))))orders=saved;
+ const next=JSON.parse(sessionStorage.getItem('ra-new-gift'));
+ if(next&&Array.isArray(next.cities)&&next.cities.length&&next.cities.every(c=>Array.isArray(c)&&typeof c[0]==='string'&&Number.isInteger(c[1])&&c[1]>0&&c[1]<12e6)){
+ orders.unshift({...next,price:35,shipping:60,stage:0});orders=orders.slice(0,25);sessionStorage.removeItem('ra-new-gift')}
+}catch{offline()}
+function save(){try{sessionStorage.setItem(key,JSON.stringify(orders))}catch{offline()}}
+function list(){
+ el('count').textContent=orders.length;el('orders').replaceChildren();
+ orders.forEach((x,i)=>{const b=document.createElement('button'),s=document.createElement('small');b.textContent=x.name;
+ s.textContent=el('stage').options[x.stage].text+' · '+x.cities.reduce((a,c)=>a+c[1],0)+' هدية';
+ b.append(s);b.setAttribute('aria-pressed',String(i===active));b.onclick=()=>{openOrder(i);el('orders').children[i].focus({preventScroll:true})};el('orders').append(b)})
+}
+function openOrder(i){
+ active=i;const x=orders[i];list();el('stage').selectedIndex=x.stage;el('title').textContent=x.name;el('product').textContent=x.product;
+ el('ref').textContent=x.date?'التسليم المطلوب · '+x.date:'مثال توضيحي';el('cities').replaceChildren();
+ for(const [name,n] of x.cities){const d=document.createElement('div'),b=document.createElement('b');d.className='row';d.textContent=name;b.textContent=n+' هدية';d.append(b);el('cities').append(d)}
+ for(const k of ['price','shipping'])el(k).value=x[k];calculate()
+}
+function calculate(){
+ const x=orders[active];el('notice').textContent='';
+ const ok=['price','shipping'].every(k=>el(k).checkValidity());el('copy').disabled=!ok;
+ if(!ok){el('total').textContent='راجع الأسعار';el('reply').value='';return}
+ x.price=el('price').valueAsNumber;x.shipping=el('shipping').valueAsNumber;save();
+ const n=x.cities.reduce((s,c)=>s+c[1],0),unit=Math.round(x.price*100),fee=Math.round(x.shipping*100)*x.cities.length,total=money(n*unit+fee);
+ el('total').textContent=total;
+ el('reply').value=['أهلاً بكم، هذا تقدير أولي لطلب '+x.name,x.product,x.cities.map(c=>c.join(' × ')).join('، '),n+' هدية بسعر '+money(unit)+' للقطعة','إجمالي التوصيل '+money(fee),'المجموع قبل الضريبة '+total,'التنفيذ وموعد التسليم بعد اعتماد التفاصيل.'].join('\n')
+}
+el('stage').onchange=()=>{orders[active].stage=el('stage').selectedIndex;save();list()};
+el('price').oninput=el('shipping').oninput=calculate;
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('reply').value);el('notice').textContent='تم نسخ المسودة'}catch{el('reply').select();el('notice').textContent='تم تحديد النص للنسخ اليدوي'}};
+openOrder(0)
+</script></html>

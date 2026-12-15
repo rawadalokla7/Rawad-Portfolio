@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reading a dispatch chart · Field Notes 04</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffef9;color:#132e37;font:1.1rem/1.65 system-ui,sans-serif}main,footer,header{width:min(91%,980px);margin:auto}header,footer,nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:22px 0;font-size:.88rem}header{border-bottom:1px solid}header strong,figcaption,caption,.math{color:#913b1d}a{color:#155158;text-underline-offset:5px}header a{padding:9px 15px;background:#132e37;color:white;border-radius:6px;text-decoration:none}main{display:grid;grid-template-columns:185px minmax(0,1fr);gap:6%;margin-top:54px}nav{position:sticky;top:1rem;align-self:start;display:grid;justify-items:start;font-size:.93rem}article{max-width:690px}h1,h2{font:normal clamp(2.3rem,5vw,4.3rem)/1.08 Georgia,serif;letter-spacing:-.033em;margin:0 0 20px}h2{font-size:clamp(1.6rem,3vw,2.35rem);margin-top:52px}p{max-width:64ch}figure{margin:26px 0}svg{width:100%;display:block;background:#e5efea;border-radius:8px}figcaption,caption{font-weight:600;text-align:left;font-size:.95rem;padding:12px 0}table{border-collapse:collapse;width:100%;font-size:clamp(.8rem,2vw,1rem);font-variant-numeric:tabular-nums}td,th{text-align:right;padding:.7em .45em}th:first-child{text-align:left}thead{background:#132e37;color:white}tbody tr:nth-child(odd),tfoot{background:#e5efea}tfoot{font-weight:bold}.math{display:block;padding:12px 0;font-weight:650}footer{border-top:1px solid;margin-top:48px}section{scroll-margin-top:26px}.skip{position:absolute;top:-200px}.skip:focus{top:0;background:white}a:focus-visible{outline:3px solid #bb5628}
+@media(max-width:720px){main{display:block;margin-top:22px}nav{position:static;display:flex;margin-bottom:32px;justify-content:start}nav b{display:none}body{font-size:1rem}td,th{padding:.6em .25em}}
+@media print{main{display:block;margin:0}nav,header a{display:none}#convert{break-before:page}body{font-size:11pt}h1{font-size:28pt}figure,table{break-inside:avoid}}
+</style></head>
+<body><a class="skip" href="#chapter">Skip to chapter</a>
+<header><strong>FIELD NOTES　 /　 04</strong><a href="source.pdf">View original PDF ↗</a></header>
+<main><nav aria-label="Chapter contents"><b>In this chapter</b><a href="#compare">01　Compare</a><a href="#convert">02　Convert</a><a href="#check">03　Check</a></nav>
+<article id="chapter"><h1>Reading a dispatch chart</h1>
+<p>A shop packs gift boxes in three batches. Each box holds 12 pieces. The team wants to know which batch needs the most packing time and how many pieces to prepare in total.</p>
+<section id="compare"><h2>1. Compare the batches</h2><p>Each bar represents the number of boxes in one batch. All bars start at zero, so you can compare their lengths directly.</p>
+<figure><svg role="img" aria-label="Boxes by batch. Morning 18, midday 30, evening 24." viewBox="0 0 400 183" font-size="14" fill="#132e37">
+<g transform="translate(0,22)"><text x="12" y="15">Morning</text> <rect x="84" width="158.4" height="20" fill="#132e37"/><text x="252.4" y="15">18</text></g>
+<g transform="translate(0,65)"><text x="12" y="15">Midday</text> <rect x="84" width="264" height="20" fill="#9a4425"/><text x="358" y="15">30</text></g>
+<g transform="translate(0,108)"><text x="12" y="15">Evening</text> <rect x="84" width="211.20000000000002" height="20" fill="#132e37"/><text x="305.20000000000005" y="15">24</text></g>
+<text x="84" y="165">Boxes per batch</text></svg>
+<figcaption>Figure 1. Midday is the largest batch, with 30 boxes.</figcaption></figure><p>If each box takes the same time to pack, the midday batch takes the longest. It contains 12 more boxes than the morning batch.</p></section>
+<section id="convert"><h2>2. Convert boxes to pieces</h2><p>Multiply the box count in each row by 12. Keep the units in the column headings so that the packing team can check the totals at a glance.</p>
+<table><caption>Table 1. Dispatch quantities by batch</caption>
+<thead><tr><th scope="col">Batch</th> <th scope="col">Boxes</th> <th scope="col">Pieces per box</th> <th scope="col">Pieces</th></tr></thead>
+<tbody>
+<tr><th scope="row">Morning</th> <td>18</td> <td>12</td> <td>216</td></tr>
+<tr><th scope="row">Midday</th> <td>30</td> <td>12</td> <td>360</td></tr>
+<tr><th scope="row">Evening</th> <td>24</td> <td>12</td> <td>288</td></tr>
+</tbody><tfoot><tr><th scope="row">Total</th> <td>72</td> <td>12</td> <td>864</td></tr>
+</tfoot></table></section>
+<section id="check"><h2>3. Check the result</h2><p>Add the three batch totals. Then multiply the total number of boxes by the number of pieces per box. Both calculations should give the same result.</p>
+<span class="math">216 + 360 + 288 = 864 pieces<br> 72 boxes × 12 pieces per box = 864 pieces</span></section></article></main>
+<footer><span>Rawad Khaled Alokla · Original publishing sample · Illustrative data</span><a href="../../?lang=en">Portfolio ↗</a></footer></body></html>
